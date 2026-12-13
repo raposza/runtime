@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (c) 2026 bentzn
+  SPDX-License-Identifier: Apache-2.0
+  Author Claude/bentzn
+  Generated 2026-12-13T16:09:46Z
+
+  What SpotBugs is told to leave alone in raposza-runtime, and why.
+  Everything else it finds fails the build.
+
+  DMI_CONSTANT_DB_PASSWORD in SandboxPostgres: the embedded cluster runs
+  trust authentication, and postgres/postgres is a published test
+  credential, not a secret - SECURITY.md says so. Insecure by design at
+  runtime is SETTLED (raposza/SUITE.md B1).
+
+  CT_CONSTRUCTOR_THROW in ManagedProcess: the constructor refuses a blank
+  name. The finding is about a finalizer attack on a partly built object;
+  the class runs with its caller's privileges and holds nothing a subclass
+  could not reach anyway, and finalization is deprecated for removal
+  (JEP 421).
+-->
+<FindBugsFilter xmlns="https://github.com/spotbugs/filter/3.0.0"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0 https://raw.githubusercontent.com/spotbugs/spotbugs/3.1.0/spotbugs/etc/findbugsfilter.xsd">
+    <Match>
+        <Class name="com.raposza.runtime.db.SandboxPostgres"/>
+        <Bug pattern="DMI_CONSTANT_DB_PASSWORD"/>
+    </Match>
+    <Match>
+        <Class name="com.raposza.runtime.process.ManagedProcess"/>
+        <Bug pattern="CT_CONSTRUCTOR_THROW"/>
+    </Match>
+</FindBugsFilter>
