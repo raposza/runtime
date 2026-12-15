@@ -33,10 +33,14 @@ fix arrives as a new version.
 
 ## When this was last reviewed
 
-**Reviewed 2026-12-13 for 0.8.0**, against the tree as it stands. This is the
-first review of the library as an artifact of its own. Until 2026-12-11 the
-same classes were part of Raposza Tech and covered by its review, the last of
-which was 2026-12-05 for Tech 0.7.0.
+**Reviewed 2026-12-15 for 0.9.0**, against the tree as it stands. New since
+the review before it: the app supervisor - a child's environment, properties
+on its command line, and an HTTP GET on a health URL.
+
+The review before it was 2026-12-13 for 0.8.0, the first of the library as
+an artifact of its own. Until 2026-12-11 the same classes were part of
+Raposza Tech and covered by its review, the last of which was 2026-12-05 for
+Tech 0.7.0.
 
 ## The short statement of the model
 
@@ -80,18 +84,36 @@ and adds no boundary of its own. What it does:
   command contains `postgres` where the platform reports a command.
 * **It starts any command a caller builds.** `ManagedProcess` runs the
   caller's argument list with `ProcessBuilder` - no shell - in a working
-  directory it creates, and the child inherits the environment of the JVM. The
+  directory it creates, and the child inherits the environment of the JVM,
+  plus the variables the subclass returns from `environment()`, which this
+  library neither logs nor shows to a listener. The
   full command line is logged at INFO and sent to every output listener unless
   the subclass overrides `lstCommandForLog`: a credential on a command line is
   in the log unless the subclass elides it. The last 500 lines of the child's
   output are kept in memory.
+* **It starts runnable jars and asks them whether they serve.** `JarApp`
+  runs `java -jar` on the jar an `AppSpec` names. The spec's properties go on
+  the command line as `-Dkey=value`, so they are logged, shown to listeners
+  and visible in the process listing. Its secrets go into the child's
+  environment under the names the caller gives; they are on no command line,
+  and `AppSpec.toString` names them without their values. That is all the
+  protection there is: the child can print them, and whoever can read the
+  process's environment - the same user, and root - reads them. Readiness is
+  an HTTP GET on the spec's health URL with the JDK's HTTP client, every
+  200 ms while a start is waited for and once per `isReady()` call, 2 s to
+  connect and 2 s to answer, no redirect followed, the body discarded. Status
+  200 counts, from whatever answers at that URL while the child is alive.
+  `AppSupervisor` starts a set of such apps in dependency order and stops
+  them in reverse; it adds nothing to the above.
 * **`JvmCommand` names `java` without a path**, so the child is whichever
   `java` comes first on the `PATH` it inherits.
 * **`PortGuard` binds each port it checks on the loopback interface for an
   instant**, with `SO_REUSEADDR`, and closes it. Nothing in the library keeps
   a port open.
-* **Nothing leaves the machine.** The library makes no network call of its own;
-  its JDBC connections go to `localhost`.
+* **The library names no remote host.** Its JDBC connections go to
+  `localhost`. Its one other network call is the health GET above, to the URL
+  the caller gives - `http` or `https`, any host - and it sends nothing with
+  it.
 
 ## Dependencies
 

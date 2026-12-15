@@ -4,6 +4,33 @@
 <!-- Generated 2026-12-13T08:29:59Z -->
 # Changelog
 
+## 0.9.0 - 2026-12-15
+
+An app supervisor in `com.raposza.runtime.process`: runnable jars started in
+dependency order, each ready when its health URL answers. Nothing in 0.8.0
+is changed or removed.
+
+- `AppSpec`, a record: a name, a runnable jar, a working directory, a heap
+  size, properties, secrets, a health URL and the names of the apps that
+  must be ready first.
+- `JarApp`, a `ManagedProcess`: `java [-Xmx] -Dkey=value ... -jar <jar>`,
+  the properties sorted by name. It is ready when an HTTP GET on the health
+  URL answers 200; no line of the output counts. `awaitHealthy`,
+  `startAndAwait` and `restart` turn a timeout into a `ProcessException`
+  with the end of the output, as a process that dies while waited for
+  already was.
+- `AppSupervisor`: starts a set of apps one at a time, each once the apps it
+  depends on are ready, and stops them in the reverse order. It refuses two
+  apps of one name, a dependency on an unknown name and a cycle before
+  anything is started. A start that fails stops what it started; `stopAll`
+  from another thread ends a start that is waiting. `restart` restarts one
+  app and leaves the others alone.
+- Secrets go to the child as environment variables, named by the caller,
+  and are on no command line: not in the logged command, not in what an
+  output listener is shown, and in `AppSpec.toString` by name only.
+- `ManagedProcess.environment()`, new and empty by default: variables added
+  to what the child inherits. Existing subclasses are not affected.
+
 ## 0.8.0 - 2026-12-13
 
 First release of `com.raposza:raposza-runtime` as a library of its own, on

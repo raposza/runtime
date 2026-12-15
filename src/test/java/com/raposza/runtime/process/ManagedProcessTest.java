@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package com.raposza.runtime.process;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -45,6 +46,32 @@ class ManagedProcessTest {
     Path dirTemp;
 
     private Path fileSleeper;
+
+
+    /**
+     * WHY A STOP CAN RUN TO THE KILL HERE. A child inherits the signals its
+     * parent ignores, and a JVM that finds SIGTERM ignored when it starts
+     * leaves it ignored. Where the test JVM itself was started that way, every
+     * child in this class sits out its grace period. SIGTERM is signal 15,
+     * bit 0x4000 of each mask; the line is printed so that a slow run can be
+     * read from its log. Linux only.
+     */
+    @BeforeAll
+    static void printTheSignalsAChildInherits() {
+        Path fileStatus = Path.of("/proc/self/status");
+        if (!Files.isReadable(fileStatus))
+            return;
+        try {
+            for (String strLine : Files.readAllLines(fileStatus, StandardCharsets.UTF_8)) {
+                if (strLine.startsWith("SigBlk") || strLine.startsWith("SigIgn")
+                        || strLine.startsWith("SigCgt"))
+                    System.out.println("ManagedProcessTest, signals of this JVM: " + strLine);
+            }
+        }
+        catch (IOException ex) {
+            System.out.println("ManagedProcessTest, signals of this JVM: not read, " + ex);
+        }
+    }
 
 
     @BeforeEach

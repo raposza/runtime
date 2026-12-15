@@ -4,7 +4,8 @@
 <!-- Generated 2026-12-13T16:00:23Z -->
 # raposza-runtime
 
-The base library of Raposza's developer tooling: process supervision, an
+The base library of Raposza's developer tooling: process supervision - one
+process, or a set of runnable jars started in dependency order - an
 embedded PostgreSQL server, a free-port guard, the stack-service lifecycle and
 the Raposza home directory. It knows nothing about Canton; Raposza Tools and
 LabNet build on it.
@@ -15,7 +16,7 @@ LabNet build on it.
 <dependency>
     <groupId>com.raposza</groupId>
     <artifactId>raposza-runtime</artifactId>
-    <version>0.8.0</version>
+    <version>0.9.0</version>
 </dependency>
 ```
 

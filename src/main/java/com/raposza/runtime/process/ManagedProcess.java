@@ -17,6 +17,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
@@ -106,6 +107,23 @@ public abstract class ManagedProcess implements AutoCloseable {
      */
     protected boolean isReadyOutOfBand() {
         return false;
+    }
+
+
+    /**
+     * Variables added to the child's environment, on top of what it inherits
+     * from this JVM.
+     *
+     * THIS IS WHERE A SECRET GOES. A value here is on no command line, so it
+     * is in no log line of this class, in nothing a listener is shown by it
+     * and in no process listing; {@link #lstCommandStarted} does not carry it
+     * either. What the child prints is the child's own.
+     *
+     * @return variable name to value; empty by default, never null and
+     *         without a null key or value
+     */
+    protected Map<String, String> environment() {
+        return Map.of();
     }
 
 
@@ -200,6 +218,9 @@ public abstract class ManagedProcess implements AutoCloseable {
             ProcessBuilder builder = new ProcessBuilder(lstCommand);
             builder.directory(dirWork.toFile());
             builder.redirectErrorStream(true);
+            // ADDED TO what the child inherits, and logged nowhere: this is
+            // how a secret reaches it.
+            builder.environment().putAll(environment());
             proc = builder.start();
         }
         catch (IOException ex) {
