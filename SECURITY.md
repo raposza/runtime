@@ -33,11 +33,16 @@ fix arrives as a new version.
 
 ## When this was last reviewed
 
-**Reviewed 2026-12-15 for 0.9.0**, against the tree as it stands. New since
-the review before it: the app supervisor - a child's environment, properties
-on its command line, and an HTTP GET on a health URL.
+**Reviewed 2026-12-16 for 0.10.0**, against the tree as it stands. New since
+the review before it: the package `com.raposza.runtime.install` - `VersionId`,
+`Edition` and `InstallException`. They are value types: `VersionId` parses a
+string the caller gives it, at most nine digits a segment, and the three
+read no file, start no process and open no socket. The model below is
+unchanged.
 
-The review before it was 2026-12-13 for 0.8.0, the first of the library as
+The review before it was 2026-12-15 for 0.9.0: the app supervisor - a
+child's environment, properties on its command line, and an HTTP GET on a
+health URL. Before that, 2026-12-13 for 0.8.0, the first of the library as
 an artifact of its own. Until 2026-12-11 the same classes were part of
 Raposza Tech and covered by its review, the last of which was 2026-12-05 for
 Tech 0.7.0.

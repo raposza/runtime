@@ -4,6 +4,22 @@
 <!-- Generated 2026-12-13T08:29:59Z -->
 # Changelog
 
+## 0.10.0 - 2026-12-16
+
+A new package, `com.raposza.runtime.install`: the version and edition types
+that LabNet and Raposza Tech both name. Nothing in 0.9.0 is changed or
+removed.
+
+- `VersionId`: a three-part version such as `3.5.11`, with an optional
+  leading `v`, parsed strictly and ordered numerically per segment; `line()`
+  is its minor line, `3.5`.
+- `Edition`, an enum: `OPEN_SOURCE`, `ENTERPRISE`, `UNKNOWN`.
+- `InstallException`, unchecked: what `VersionId.parse` throws on text that
+  is not a three-part version.
+- The three are Raposza Tech's classes of `com.raposza.canton.install`, with
+  the package changed and nothing else; Tech keeps its own until it moves to
+  these.
+
 ## 0.9.0 - 2026-12-15
 
 An app supervisor in `com.raposza.runtime.process`: runnable jars started in

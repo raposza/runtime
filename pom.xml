@@ -6,7 +6,8 @@
   Generated 2026-12-11T15:03:02Z
 
   raposza-runtime - process supervision, embedded PostgreSQL, the free-port
-  guard and the stack-service lifecycle. Knows nothing about Canton.
+  guard and the stack-service lifecycle. Knows nothing about Canton but the
+  two value types of com.raposza.runtime.install, since 0.10.0.
   Moved out of Raposza Tech's raposza-platform on 2026-12-11, his decision -
   AGENTS.md section 1.
 
@@ -24,6 +25,10 @@
   AppSupervisor - phase 1 of the LabNet app platform. No dependency and no
   plugin is added or changed.
 
+  0.10.0, 2026-12-16: VersionId, Edition and InstallException, copied from
+  Raposza Tech's raposza-canton into com.raposza.runtime.install, his
+  decision of 2026-12-16. No dependency and no plugin is added or changed.
+
   MAVEN CENTRAL IS THE TARGET (MAVEN.md, Publishing to Maven Central): the
   metadata Central requires is below the description, and the source,
   javadoc, signing and publishing plugins - their versions and the
@@ -37,7 +42,7 @@
 
     <groupId>com.raposza</groupId>
     <artifactId>raposza-runtime</artifactId>
-    <version>0.9.0</version>
+    <version>0.10.0</version>
     <packaging>jar</packaging>
     <name>raposza-runtime</name>
     <description>Process supervision, embedded PostgreSQL, the free-port guard, the stack-service lifecycle and the Raposza home directory</description>

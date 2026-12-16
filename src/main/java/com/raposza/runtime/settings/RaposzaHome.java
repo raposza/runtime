@@ -16,7 +16,9 @@ import java.util.Properties;
 /**
  * Where Raposza keeps its state on this machine, and the one settings file.
  *
- * The Canton-free part of Raposza Tech's `RaposzaSettings`, here since
+ * The Canton-free part of Raposza Tech's `RaposzaSettings` - now
+ * `com.raposza.settings.RaposzaSettings` in Tech's module
+ * `raposza-settings` - here since
  * 2026-12-13 - his decision - so that LabNet and Tech find the same
  * directory and read the same file without LabNet depending on Tech. This
  * class knows one key, `dir.home`; every other key is the caller's, handed

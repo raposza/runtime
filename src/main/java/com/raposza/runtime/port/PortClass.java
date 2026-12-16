@@ -23,7 +23,8 @@ package com.raposza.runtime.port;
  * 32768 is where the kernel's ephemeral range begins -
  * `net.ipv4.ip_local_port_range` is 32768-60999 on the workstation - so a port
  * inside it can already be held by a transient client socket when a bind is
- * attempted. `RaposzaSettings` states the measurement.
+ * attempted. Raposza Tech's `com.raposza.settings.RaposzaSettings`, in its
+ * module `raposza-settings`, states the measurement.
  *
  * <h2>A block may not leave its own thousand</h2>
  *
